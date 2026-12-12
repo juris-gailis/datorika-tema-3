@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dārgumu somas saturs</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+.panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
+.panelis p { margin: 8px 0; font-size: 18px; }
+button, input { font: inherit; padding: 10px 16px; margin: 4px; }
+button { cursor: pointer; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<h1>Dārgumu somas saturs</h1>
+<div class="panelis">
+  <p id="soma"></p>
+  <p id="pirmais"></p>
+  <p id="skaits"></p>
+  <button onclick="pievienot()">Paņemt zelta monētu</button>
+</div>
+<script>
+const manta = ["karte", "lukturis", "kompass"];
+function paradit() {
+  document.getElementById("soma").textContent = "Somā ir: " + manta.join(", ");
+  document.getElementById("skaits").textContent = "Priekšmetu skaits: " + manta.length;
+  document.getElementById("pirmais").textContent = "Pirmais priekšmets: " + manta[0];
+}
+function pievienot() {
+  manta.push("zelta monēta");
+  paradit();
+}
+paradit();
+</script>
+</body>
+</html>
