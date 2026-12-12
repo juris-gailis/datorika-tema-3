@@ -62,7 +62,8 @@ function izveleties(vieta) {
     punkti = atlikusie * 10 + 15;
     zina = "Uzvara! " + speletajs + " atrada dārgumus vietā " + vieta + " " + gajieni + ". gājienā un saņēma " + punkti + " punktus.";
     beigas = true;
-  } else if (atlikusie === 0) {
+  } else if (gajieni >= gajienuLimits) {
+    punkti = 0;
     zina = "Dārgumi netika atrasti, " + speletajs + ". Gājieni ir beigušies.";
     beigas = true;
   } else {
