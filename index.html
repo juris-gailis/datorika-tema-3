@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dārgumu meklētājs</title>
+<!-- Antropocēns -->
+<style>
+/* Antropocēns */
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+.panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
+.panelis p { margin: 10px 0; }
+label { display: block; margin-bottom: 4px; }
+input { font: inherit; padding: 10px; margin: 4px 0 12px; }
+button { font: inherit; padding: 10px 14px; margin: 4px 6px 4px 0; cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; }
+button.secondary { background-color: #475569; margin-top: 8px; }
+#atbilde { font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Dārgumu meklētājs</h1>
+<p id="noteikumi">Atrodi dārgumus pilī, izvēloties vienu no piecām vietām. Tev ir 3 gājieni. Uzvara dod 15 punktus un vēl 10 punktus par katru atlikušo gājienu.</p>
+<div class="panelis">
+  <label for="vards">Spēlētāja vārds</label>
+  <input id="vards" value="Spēlētājs">
+  <p id="vietu-skaits">Pieejamās vietas: 5</p>
+  <div id="pogas"></div>
+  <p id="atbilde">Izvēlies vietu, kur meklēt dārgumus.</p>
+  <p id="gajieni">Gājieni: 0 / 3 (atlikuši: 3)</p>
+  <p id="marsruts">Pārbaudītās vietas: —</p>
+  <p id="punkti">Punkti: 0</p>
+  <button class="secondary" onclick="location.reload()">Sākt no jauna</button>
+</div>
+<script>
+/* Antropocēns */
+const vietas = ["Mežs", "Upe", "Pils", "Tornis", "Ala"];
+const dargumuVieta = "Pils";
+const gajienuLimits = 3;
+let gajieni = 0;
+let beigas = false;
+let punkti = 0;
+const apmekletas = [];
+
+document.getElementById("vietu-skaits").textContent = "Pieejamās vietas: " + vietas.length;
+document.getElementById("gajieni").textContent = "Gājieni: " + gajieni + " / " + gajienuLimits + " (atlikuši: " + (gajienuLimits - gajieni) + ")";
+
+for (let i = 0; i < vietas.length; i = i + 1) {
+  const poga = document.createElement("button");
+  poga.textContent = (i + 1) + ". " + vietas[i];
+  poga.onclick = function () { izveleties(vietas[i]); };
+  document.getElementById("pogas").append(poga);
+}
+
+function izveleties(vieta) {
+  if (beigas) { return; }
+  const speletajs = document.getElementById("vards").value || "Spēlētājs";
+  gajieni = gajieni + 1;
+  apmekletas.push(vieta);
+  const atlikusie = gajienuLimits - gajieni;
+  let zina = "";
+  if (vieta === dargumuVieta) {
+    punkti = atlikusie * 10 + 15;
+    zina = "Uzvara! " + speletajs + " atrada dārgumus vietā " + vieta + " " + gajieni + ". gājienā un saņēma " + punkti + " punktus.";
+    beigas = true;
+  } else if (atlikusie === 0) {
+    zina = "Dārgumi netika atrasti, " + speletajs + ". Gājieni ir beigušies.";
+    beigas = true;
+  } else {
+    zina = speletajs + ", tu pārbaudīji vietu " + vieta + ". Vēl atlikuši " + atlikusie + " gājieni.";
+  }
+  document.getElementById("atbilde").textContent = zina;
+  document.getElementById("gajieni").textContent = "Gājieni: " + gajieni + " / " + gajienuLimits + " (atlikuši: " + (gajienuLimits - gajieni) + ")";
+  document.getElementById("marsruts").textContent = "Pārbaudītās vietas: " + apmekletas.join(" → ");
+  document.getElementById("punkti").textContent = "Punkti: " + punkti;
+}
+</script>
+</body>
+</html>
