@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dārgumu punktu pārbaude</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+.panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
+.panelis p { margin: 8px 0; font-size: 18px; }
+button, input { font: inherit; padding: 10px 16px; margin: 4px; }
+button { cursor: pointer; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+#atbilde { font-size: 18px; font-weight: bold; margin: 14px 0 4px; }
+label { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Pārbaudi dārgumu punktus</h1>
+<p id="noteikumi">Lai uzvarētu, nepieciešami vismaz 20 punkti.</p>
+<div class="panelis">
+  <label for="skaits">Punktu skaits</label>
+  <input id="skaits" type="number" value="0">
+  <button onclick="parbaudit()">Pārbaudīt punktus</button>
+  <p id="atbilde">Ievadi punktus un nospied pogu.</p>
+</div>
+<script>
+function parbaudit() {
+  const punkti = Number(document.getElementById("skaits").value);
+  let zina = "";
+  if (punkti < 0) {
+    zina = "Kļūda: punktu skaits nevar būt negatīvs!";
+  } else if (punkti >= 20) {
+    zina = "Uzvara! Tu esi sasniedzis dārgumu mērķi.";
+  } else {
+    zina = "Turpini meklēt! Līdz uzvarai vēl: " + (20 - punkti) + " punkti.";
+  }
+  document.getElementById("atbilde").textContent = zina;
+}
+</script>
+</body>
+</html>
