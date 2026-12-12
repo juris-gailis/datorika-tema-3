@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dārgumu punktu aprēķins</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+.panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
+.panelis p { margin: 8px 0; font-size: 18px; }
+button, input { font: inherit; padding: 10px 16px; margin: 4px; }
+button { cursor: pointer; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+#atbilde { font-size: 18px; font-weight: bold; margin: 14px 0 4px; }
+label { display: block; margin-top: 8px; }
+</style>
+</head>
+<body>
+<h1>Dārgumu punktu aprēķins</h1>
+<p id="noteikumi">Par katru atrasto zvaigzni saņem 10 punktus un vēl 5 sākuma punktus.</p>
+<div class="panelis">
+  <label for="vards">Spēlētāja vārds</label>
+  <input id="vards" value="Marta">
+  <label for="skaits">Savākto zvaigžņu skaits</label>
+  <input id="skaits" type="number" min="0" value="2">
+  <button onclick="paradit()">Aprēķināt punktus</button>
+  <p id="atbilde">Nospied pogu, lai redzētu rezultātu.</p>
+</div>
+<script>
+function paradit() {
+  const vards = document.getElementById("vards").value;
+  const skaits = Number(document.getElementById("skaits").value);
+  const punkti = skaits * 10 + 5;
+  document.getElementById("atbilde").textContent = vards + ": " + punkti + " punkti";
+}
+</script>
+</body>
+</html>
