@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dārgumu meklētājs</title>
+<style>
+body { font-family: Arial, sans-serif; max-width: 680px; margin: 24px auto; padding: 16px; line-height: 1.6; background-color: #f8fafc; color: #1e293b; }
+.panelis { background-color: #ffffff; border: 2px solid #cbd5e1; border-radius: 12px; padding: 18px; margin: 16px 0; }
+.panelis p { margin: 8px 0; font-size: 18px; }
+button, input { font: inherit; padding: 10px 16px; margin: 4px; }
+button { cursor: pointer; }
+img { max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+button { font: inherit; padding: 10px 14px; margin: 4px 6px 4px 0; cursor: pointer; background-color: #245b91; color: #ffffff; border: 0; border-radius: 8px; }
+button.secondary { background-color: #475569; margin-top: 8px; }
+#atbilde { font-size: 18px; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Dārgumu meklētājs</h1>
+<p id="noteikumi">Izvēlies vienu no piecām vietām un pārbaudi, vai tur paslēpti dārgumi.</p>
+<div class="panelis">
+  <p id="vietu-skaits"></p>
+  <div id="pogas"></div>
+  <p id="atbilde">Izvēlies vietu, nospiežot kādu no pogām.</p>
+  <p id="gajieni">Gājieni: 0</p>
+  <button class="secondary" onclick="location.reload()">Sākt no jauna</button>
+</div>
+<script>
+const vietas = ["Mežs", "Upe", "Pils", "Tornis", "Ala"];
+let gajieni = 0;
+document.getElementById("vietu-skaits").textContent = "Pieejamās vietas: " + vietas.length;
+for (let i = 0; i < vietas.length; i = i + 1) {
+  const poga = document.createElement("button");
+  poga.textContent = vietas[i];
+  poga.onclick = function () { izveleties(vietas[i]); };
+  document.getElementById("pogas").append(poga);
+}
+function izveleties(vieta) {
+  gajieni = gajieni + 1;
+  document.getElementById("atbilde").textContent = "Tu pārmeklēji vietu: " + vieta + ". Turpini dārgumu meklējumus!";
+  document.getElementById("gajieni").textContent = "Gājieni: " + gajieni;
+}
+</script>
+</body>
+</html>
